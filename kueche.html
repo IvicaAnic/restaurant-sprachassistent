@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konoba Riva – Küche, Service &amp; Reservierungen | Ivica Anic</title>
+    <style>
+        :root {
+            --primary: #b45309;
+            --primary-dark: #78350f;
+            --primary-light: #fef3c7;
+            --accent-green: #15803d;
+            --accent-red: #dc2626;
+            --bg: #fffbeb;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #fcd34d;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 12px;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Persönliche Visitenkarte */
+        .profile-banner {
+            background: #0f172a;
+            color: white;
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+
+        .profile-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .profile-name {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .profile-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .profile-contacts a {
+            color: #fbbf24;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #e2e8f0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(20px, 5vw, 25px);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-back {
+            background: var(--accent-green);
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            flex: 1;
+        }
+
+        .btn-refresh {
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        @media (min-width: 600px) {
+            .btn-back, .btn-refresh {
+                flex: none;
+            }
+        }
+
+        /* Abteilungs-Filter für Küche, Service & Reservierungen */
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 620px) {
+            .filter-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .filter-btn {
+            min-height: 52px;
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: white;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        /* Auftrags-Karten */
+        .order-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 2px solid #e2e8f0;
+            border-left: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 600px) {
+            .order-card {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .order-card.done {
+            opacity: 0.6;
+            border-left-color: var(--accent-green);
+        }
+
+        .order-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .dept-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .table-tag {
+            background: #0f172a;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .time-tag {
+            font-size: 14px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .order-text {
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--text);
+            overflow-wrap: break-word;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-done {
+            width: 100%;
+            min-height: 52px;
+            padding: 10px 18px;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-del {
+            min-height: 52px;
+            padding: 10px 14px;
+            background: #fee2e2;
+            color: var(--accent-red);
+            border: 1px solid #fca5a5;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (min-width: 600px) {
+            .btn-done {
+                width: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PERSÖNLICHE VISITENKARTE -->
+    <div class="profile-banner">
+        <div class="profile-top-row">
+            <div class="profile-name">👤 Ivica Anic</div>
+            <div class="profile-contacts">
+                <span>📱 <a href="tel:+4915235862002">+49 152 35862002</a></span>
+                <span>•</span>
+                <span>📧 <a href="mailto:delfa.anic@gmail.com">delfa.anic@gmail.com</a></span>
+            </div>
+        </div>
+        <div class="badges">
+            <span class="badge">25 Jahre Praxiserfahrung als Software-Ingenieur</span>
+            <span class="badge">3 Jahre Erfahrung als KI-Entwickler</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>👨‍🍳 Konoba Riva – Leitstand</h1>
+            <div style="font-size: 14px; opacity: 0.9;">Live-Übersicht für Küche, Service &amp; Reservierungen</div>
+        </div>
+        <div class="header-actions">
+            <a href="/" class="btn-back">⬅ Zurück zur Gäste-App</a>
+            <button class="btn-refresh" onclick="ladeBestellungen()">🔄 Aktualisieren</button>
+        </div>
+    </header>
+
+    <!-- ABTEILUNGS-FILTER -->
+    <div class="filter-bar">
+        <button class="filter-btn active" id="f-ALLE" onclick="setzeFilter('ALLE')">📋 Alle (<span id="cnt-ALLE">0</span>)</button>
+        <button class="filter-btn" id="f-Service" onclick="setzeFilter('Service')">🍷 Service (<span id="cnt-Service">0</span>)</button>
+        <button class="filter-btn" id="f-Küche" onclick="setzeFilter('Küche')">🔥 Küche (<span id="cnt-Küche">0</span>)</button>
+        <button class="filter-btn" id="f-Reservierung" onclick="setzeFilter('Reservierung')">📅 Tische (<span id="cnt-Reservierung">0</span>)</button>
+    </div>
+
+    <!-- BESTELLUNGEN LISTE -->
+    <div id="ordersContainer">Lade Bestellungen...</div>
+</div>
+
+<script>
+    let aktiverFilter = "ALLE";
+    let alleBestellungen = [];
+
+    function setzeFilter(abteilung) {
+        aktiverFilter = abteilung;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`f-${abteilung}`).classList.add('active');
+        rendereListe();
+    }
+
+    async function ladeBestellungen() {
+        const res = await fetch('/daten');
+        const daten = await res.json();
+        alleBestellungen = daten.bestellungen || [];
+        aktualisiereZaehler();
+        rendereListe();
+    }
+
+    function aktualisiereZaehler() {
+        const offen = alleBestellungen.filter(b => b.status === 'Offen');
+        document.getElementById('cnt-ALLE').innerText = offen.length;
+        document.getElementById('cnt-Service').innerText = offen.filter(b => b.abteilung === 'Service').length;
+        document.getElementById('cnt-Küche').innerText = offen.filter(b => b.abteilung === 'Küche').length;
+        document.getElementById('cnt-Reservierung').innerText = offen.filter(b => b.abteilung === 'Reservierung').length;
+    }
+
+    function rendereListe() {
+        const container = document.getElementById("ordersContainer");
+        let gefiltert = [...alleBestellungen].reverse();
+
+        if (aktiverFilter !== "ALLE") {
+            gefiltert = gefiltert.filter(b => b.abteilung === aktiverFilter);
+        }
+
+        if (gefiltert.length === 0) {
+            container.innerHTML = `<div class="order-card"><div class="order-text">Aktuell keine Einträge in diesem Bereich.</div></div>`;
+            return;
+        }
+
+        container.innerHTML = gefiltert.map(b => `
+            <div class="order-card ${b.status === 'Erledigt' ? 'done' : ''}">
+                <div>
+                    <div class="order-meta">
+                        <span class="dept-tag">${b.abteilung}</span>
+                        <span class="table-tag">${b.tisch}</span>
+                        <span class="time-tag">🕒 ${b.zeit} Uhr</span>
+                    </div>
+                    <div class="order-text">${b.anliegen}</div>
+                </div>
+                <div class="order-actions">
+                    ${b.status === 'Offen'
+                        ? `<button class="btn-done" onclick="markiereErledigt(${b.id})">✔ Erledigt</button>`
+                        : `<span style="color:#15803d; font-weight:bold; align-self:center; padding:0 8px;">✅ Erledigt</span>`
+                    }
+                    <button class="btn-del" onclick="loescheAuftrag(${b.id})" title="Löschen">🗑</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function markiereErledigt(id) {
+        await fetch(`/erledigt/${id}`, { method: 'POST' });
+        await ladeBestellungen();
+    }
+
+    async function loescheAuftrag(id) {
+        if (!confirm("Diesen Eintrag wirklich löschen?")) return;
+        await fetch(`/auftrag/${id}`, { method: 'DELETE' });
+        await ladeBestellungen();
+    }
+
+    window.onload = ladeBestellungen;
+    setInterval(ladeBestellungen, 8000);
+</script>
+
+</body>
+</html>
